@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dianome"
+version = "0.1.0"
+description = "Music school recital scheduler"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "openpyxl>=3.1",
+    "ortools>=9.10",
+    "click>=8.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov"]
+
+[project.scripts]
+dianome = "dianome.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
